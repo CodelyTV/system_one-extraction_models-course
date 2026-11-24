@@ -1,0 +1,59 @@
+.zone {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+	padding: 24px 16px;
+	border: 2px dashed var(--app-border-strong);
+	border-radius: var(--radius-lg);
+	background: var(--codely-white);
+	text-align: center;
+	transition:
+		border-color 0.15s,
+		background 0.15s;
+
+	&:hover,
+	&:focus-within {
+		border-color: var(--codely-violet);
+	}
+}
+
+.dragging {
+	border-color: var(--codely-violet);
+	background: rgb(112 38 244 / 6%);
+}
+
+.icon {
+	width: 32px;
+	height: 32px;
+	margin-bottom: 4px;
+	color: var(--codely-violet);
+}
+
+.title {
+	font-weight: 700;
+}
+
+.hint {
+	color: var(--app-text-secondary);
+	font-size: 0.9rem;
+}
+
+.browse {
+	color: var(--codely-violet);
+	font-weight: 700;
+	text-decoration: underline;
+}
+
+.formats {
+	color: var(--codely-gray);
+	font-size: 0.75rem;
+}
+
+.input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+	pointer-events: none;
+}

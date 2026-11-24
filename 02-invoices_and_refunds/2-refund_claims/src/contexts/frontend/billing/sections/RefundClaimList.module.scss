@@ -1,0 +1,95 @@
+@use "../../design-system/settings/border";
+@use "../../design-system/settings/colors";
+@use "../../design-system/settings/spacing";
+@use "../../design-system/settings/typography";
+
+.list {
+	display: flex;
+	flex-direction: column;
+	padding: 0;
+	overflow: hidden;
+	list-style: none;
+	background: colors.$white;
+	border-radius: border.$radius-default;
+
+	li + li {
+		border-top: 1px solid #e2e2e2;
+	}
+}
+
+.item,
+.itemSelected {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 2px spacing.$xxs;
+	width: 100%;
+	padding: spacing.$xxs spacing.$xs;
+	border: 0;
+	background: colors.$white;
+	color: colors.$text-primary;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+	transition: background 0.15s;
+
+	&:hover {
+		background: #f7f7f7;
+	}
+}
+
+.itemSelected,
+.itemSelected:hover {
+	background: rgba(colors.$bg-selection, 0.55);
+}
+
+.title {
+	overflow: hidden;
+	font: typography.$b300-bold;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.meta {
+	grid-column: 1 / -1;
+	color: colors.$text-secondary;
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+}
+
+%badge {
+	align-self: center;
+	padding: 2px spacing.$tiny;
+	border-radius: border.$radius-default;
+	font: typography.$b100-bold;
+	font-size: 0.75rem;
+}
+
+.approve {
+	@extend %badge;
+	background: colors.$brand;
+	color: colors.$text-primary;
+}
+
+.deny {
+	@extend %badge;
+	background: colors.$text-primary;
+	color: colors.$white;
+}
+
+.escalate {
+	@extend %badge;
+	background: colors.$bg-selection;
+	color: colors.$text-primary;
+}
+
+.processing {
+	@extend %badge;
+	color: colors.$text-secondary;
+	box-shadow: inset 0 0 0 1px #d6d6d6;
+}
+
+.failed {
+	@extend %badge;
+	background: colors.$state-error-background;
+	color: colors.$state-error;
+}

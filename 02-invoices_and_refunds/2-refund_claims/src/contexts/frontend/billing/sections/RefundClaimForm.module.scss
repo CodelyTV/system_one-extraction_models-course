@@ -1,0 +1,159 @@
+@use "../../design-system/settings/border";
+@use "../../design-system/settings/colors";
+@use "../../design-system/settings/spacing";
+@use "../../design-system/settings/typography";
+
+.form {
+	display: flex;
+	flex-direction: column;
+	gap: spacing.$xs;
+	padding: spacing.$md;
+	background: colors.$white;
+	border-radius: border.$radius-default;
+}
+
+.heading {
+	font: typography.$xl-h100-regular;
+	color: colors.$text-primary;
+}
+
+.underscore {
+	color: colors.$brand;
+}
+
+.samples {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.samplesLabel {
+	width: 100%;
+	color: colors.$text-secondary;
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+}
+
+.sample {
+	padding: 4px spacing.$tiny;
+	border: 1px solid #d6d6d6;
+	border-radius: border.$radius-default;
+	background: colors.$white;
+	color: colors.$text-primary;
+	font: typography.$b200-regular;
+	cursor: pointer;
+	transition:
+		background 0.15s,
+		border-color 0.15s;
+
+	&:hover:not(:disabled) {
+		background: colors.$bg;
+		border-color: colors.$text-primary;
+	}
+}
+
+.field {
+	display: flex;
+	min-width: 0;
+	flex: 1;
+	flex-direction: column;
+	gap: 6px;
+	color: colors.$text-primary;
+	font: typography.$b200-bold;
+
+	input,
+	textarea {
+		padding: 10px spacing.$xxs;
+		border: 1px solid colors.$input-border;
+		border-radius: border.$radius-default;
+		background: colors.$white;
+		color: colors.$text-primary;
+		font: typography.$b300-regular;
+		outline: none;
+		transition: border-color 0.15s;
+
+		&:focus {
+			border-color: colors.$input-active;
+			box-shadow: 0 0 0 1px colors.$input-active;
+		}
+	}
+
+	textarea {
+		resize: vertical;
+	}
+}
+
+.row {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: spacing.$xxs;
+}
+
+.filePicker {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: spacing.$tiny;
+	min-height: 46px;
+	padding: 0 spacing.$xxs;
+	border: 1px dashed colors.$input-border;
+	border-radius: border.$radius-default;
+	color: colors.$text-secondary;
+	font: typography.$b200-regular;
+	cursor: pointer;
+	transition: border-color 0.15s;
+
+	&:hover,
+	&:focus-within {
+		border-color: colors.$text-primary;
+		color: colors.$text-primary;
+	}
+
+	input {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		opacity: 0;
+	}
+}
+
+.fileName {
+	overflow: hidden;
+	color: colors.$text-primary;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.footer {
+	display: flex;
+	align-items: center;
+	gap: spacing.$xxs;
+	padding-top: spacing.$tiny;
+}
+
+.error {
+	flex: 1;
+	color: colors.$state-error;
+	font: typography.$b200-regular;
+}
+
+.submit {
+	padding: 10px spacing.$md;
+	border: 0;
+	border-radius: border.$radius-default;
+	background: colors.$cta-primary;
+	color: colors.$text-primary;
+	font: typography.$b300-bold;
+	cursor: pointer;
+	transition: background 0.15s;
+
+	&:hover:not(:disabled) {
+		background: colors.$cta-primary-hover;
+	}
+
+	&:disabled {
+		background: colors.$state-disabled-bg;
+		color: colors.$text-secondary;
+		cursor: progress;
+	}
+}

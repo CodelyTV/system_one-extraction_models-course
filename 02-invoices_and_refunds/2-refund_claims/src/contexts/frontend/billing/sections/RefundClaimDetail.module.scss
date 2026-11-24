@@ -1,0 +1,378 @@
+@use "../../design-system/settings/border";
+@use "../../design-system/settings/colors";
+@use "../../design-system/settings/spacing";
+@use "../../design-system/settings/typography";
+@use "../../design-system/tools/typography" as type;
+
+$hairline: 1px solid #e2e2e2;
+
+.detail {
+	display: flex;
+	flex-direction: column;
+	gap: spacing.$md;
+}
+
+.header {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: spacing.$md;
+}
+
+.title {
+	@include type.h200-regular;
+
+	color: colors.$text-primary;
+}
+
+.underscore {
+	color: colors.$brand;
+	animation: blink 1.5s infinite step-end;
+}
+
+.subtitle {
+	margin-top: spacing.$tiny;
+	color: colors.$text-secondary;
+	font-family: var(--font-mono);
+	font-size: 0.8rem;
+}
+
+%badge {
+	flex-shrink: 0;
+	padding: 6px spacing.$xxs;
+	border-radius: border.$radius-default;
+	font: typography.$b200-bold;
+	letter-spacing: 0.02em;
+}
+
+.approve {
+	@extend %badge;
+	background: colors.$brand;
+	color: colors.$text-primary;
+}
+
+.deny {
+	@extend %badge;
+	background: colors.$text-primary;
+	color: colors.$white;
+}
+
+.escalate {
+	@extend %badge;
+	background: colors.$bg-selection;
+	color: colors.$text-primary;
+}
+
+.processing {
+	@extend %badge;
+	background: colors.$white;
+	color: colors.$text-secondary;
+	box-shadow: inset 0 0 0 1px #d6d6d6;
+}
+
+.failed {
+	@extend %badge;
+	background: colors.$state-error-background;
+	color: colors.$state-error;
+}
+
+.conversation {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	border-radius: border.$radius-default;
+	overflow: hidden;
+}
+
+%panel {
+	display: flex;
+	flex-direction: column;
+	gap: spacing.$xxs;
+	padding: spacing.$md;
+}
+
+.customer {
+	@extend %panel;
+	background: colors.$white;
+}
+
+.answer {
+	@extend %panel;
+	background: colors.$bg-darkTheme;
+	color: colors.$white;
+
+	.speaker {
+		color: colors.$brand;
+	}
+}
+
+.speaker {
+	color: colors.$text-secondary;
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+	letter-spacing: 0.02em;
+}
+
+.message {
+	margin: 0;
+	font: typography.$b400-regular;
+}
+
+.photo {
+	width: 112px;
+	height: auto;
+	margin-top: spacing.$tiny;
+	border: $hairline;
+	border-radius: border.$radius-default;
+	object-fit: contain;
+}
+
+.reply {
+	font: typography.$b300-regular;
+	white-space: pre-wrap;
+}
+
+.pendingReply {
+	color: colors.$text-secondary-darkTheme;
+	font-family: var(--font-mono);
+	font-size: 0.9rem;
+}
+
+.cursor {
+	color: colors.$brand;
+	animation: blink 1.5s infinite step-end;
+}
+
+.failure {
+	color: colors.$state-error;
+	font: typography.$b300-bold;
+}
+
+.extract {
+	--tone: #{colors.$text-tertiary};
+}
+
+.calculate {
+	--tone: #{colors.$text-primary};
+}
+
+.decide {
+	--tone: #{colors.$brand};
+}
+
+.write {
+	--tone: #{colors.$product-alt4};
+}
+
+.swatch {
+	display: inline-block;
+	flex-shrink: 0;
+	width: 10px;
+	height: 10px;
+	border-radius: 2px;
+	background: var(--tone);
+}
+
+.cascade {
+	background: colors.$white;
+	border-radius: border.$radius-default;
+	overflow: hidden;
+}
+
+.nodes {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.node {
+	display: flex;
+	flex-direction: column;
+	gap: spacing.$tiny;
+	padding: spacing.$sm spacing.$md;
+
+	& + & {
+		border-left: $hairline;
+	}
+}
+
+.nodeVerb {
+	color: colors.$text-secondary;
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+}
+
+.nodeModel {
+	display: inline-flex;
+	align-items: center;
+	gap: spacing.$tiny;
+	font: typography.$b300-bold;
+}
+
+.nodeTime {
+	font-family: var(--font-mono);
+	font-size: 1.5rem;
+	line-height: 1.2;
+}
+
+.nodePending {
+	.nodeModel,
+	.nodeTime {
+		color: colors.$state-disabled;
+	}
+
+	.swatch {
+		background: colors.$state-disabled-bg;
+	}
+}
+
+.nodeRunning .nodeTime {
+	color: colors.$text-secondary;
+
+	&::after {
+		content: "_";
+		color: colors.$text-tertiary;
+		animation: blink 1s infinite step-end;
+	}
+}
+
+.nodeFailed {
+	.nodeModel,
+	.nodeTime {
+		color: colors.$state-error;
+	}
+}
+
+.nodeSkipped {
+	.nodeModel,
+	.nodeTime {
+		color: colors.$state-disabled;
+		text-decoration: line-through;
+	}
+
+	.swatch {
+		background: transparent;
+		box-shadow: inset 0 0 0 1px colors.$state-disabled;
+	}
+}
+
+.nodeRunning .nodeTime,
+.nodePending .nodeTime,
+.nodeSkipped .nodeTime,
+.nodeFailed .nodeTime {
+	font-size: 1rem;
+	line-height: 1.8;
+}
+
+.timeline {
+	display: flex;
+	height: 4px;
+	background: colors.$bg;
+}
+
+.segment {
+	min-width: 2px;
+	background: var(--tone);
+}
+
+.steps {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	background: colors.$white;
+	border-radius: border.$radius-default;
+}
+
+.step {
+	display: flex;
+	flex-direction: column;
+	gap: spacing.$xs;
+	padding: spacing.$md;
+
+	& + & {
+		border-left: $hairline;
+	}
+}
+
+.stepHeader {
+	display: flex;
+	align-items: baseline;
+	gap: spacing.$tiny;
+
+	h3 {
+		font: typography.$b300-bold;
+	}
+}
+
+.stepNumber {
+	color: colors.$text-secondary;
+	font-family: var(--font-mono);
+	font-size: 0.75rem;
+}
+
+.stepModel {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-left: auto;
+	color: colors.$text-secondary;
+	font: typography.$b200-regular;
+}
+
+.facts {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: spacing.$xs spacing.$xxs;
+	margin: 0;
+}
+
+.fact {
+	dt {
+		color: colors.$text-secondary;
+		font-family: var(--font-mono);
+		font-size: 0.7rem;
+		text-transform: lowercase;
+	}
+
+	dd {
+		margin: 2px 0 0;
+		font: typography.$b300-bold;
+	}
+}
+
+.null {
+	color: colors.$text-tertiary;
+	font-family: var(--font-mono);
+	font-weight: 400;
+}
+
+.note {
+	color: colors.$text-secondary;
+	font: typography.$b200-regular;
+}
+
+@keyframes blink {
+	50% {
+		visibility: hidden;
+	}
+}
+
+@media (max-width: 960px) {
+	.conversation,
+	.steps {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.step + .step {
+		border-top: $hairline;
+		border-left: 0;
+	}
+
+	.nodes {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.node:nth-child(3) {
+		border-left: 0;
+	}
+}

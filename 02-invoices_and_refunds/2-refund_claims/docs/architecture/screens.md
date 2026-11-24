@@ -1,0 +1,7 @@
+# Architecture: Screens
+
+- `/` — Purchase invoices: upload zone, list of uploaded invoices and the selected invoice with its photo, every extracted field labelled with its extraction type (`text`, `date`, `number`, `list`), `null` for what the invoice does not show, and the totals calculated in code.
+- `/refunds` — Refund claims: a form (customer, message, received date and invoice photo) with sample claims that approve, deny, escalate for the amount and escalate because the product is not on the invoice; the list of claims with their status; and the selected claim. The detail shows the customer's message next to the reply GPT-6 Luna wrote, the cascade (Clairic extracts, our code calculates, Jev decides, Luna writes) with each step's time and a bar proportional to it, and the facts of each step. While a claim is being processed the page polls it every 500 ms and lights up each step as it lands; a failed claim shows which step failed and why.
+- `/api/refund-claims` — `POST` with `customerName`, `message`, `receivedOn` (YYYY-MM-DD) and `invoice` form fields. Runs `RefundClaimCreator` and answers `202` with the created claim right away, or `400` for invalid input. The model steps run afterwards through domain events.
+- `/api/refund-claims/[id]` — `GET` the claim as it is now (status, the steps done so far, the failure if any), or `404`.
+- `/api/invoices` — `POST` with a `photo` form field (PNG, JPEG or WebP, up to 4 MiB). Runs `InvoiceUploader` and answers `201` with the invoice, `400` for an invalid photo and `502` when the extraction model fails.

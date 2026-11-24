@@ -1,0 +1,36 @@
+@use "../../design-system/settings/colors";
+@use "../../design-system/settings/spacing";
+
+.desk {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: spacing.$md;
+	align-content: start;
+	min-height: calc(100vh - 60px);
+	padding: spacing.$lg max(#{spacing.$md}, calc((100% - 1480px) / 2));
+	background: colors.$bg;
+}
+
+.sidebar {
+	display: flex;
+	min-width: 0;
+	flex-direction: column;
+	gap: spacing.$xs;
+}
+
+.detail {
+	min-width: 0;
+}
+
+@media (min-width: 1024px) {
+	.desk {
+		grid-template-columns: 380px minmax(0, 1fr);
+		align-items: start;
+	}
+}
+
+@media (max-width: 720px) {
+	.desk {
+		padding: spacing.$xs;
+	}
+}

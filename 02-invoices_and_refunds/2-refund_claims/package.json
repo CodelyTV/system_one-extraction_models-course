@@ -1,0 +1,48 @@
+{
+	"name": "@codely/billing-refunds-app",
+	"version": "0.1.0",
+	"private": true,
+	"engines": {
+		"node": ">=20.9.0"
+	},
+	"scripts": {
+		"dev": "cross-env WATCHPACK_POLLING=true next dev",
+		"build": "next build",
+		"typecheck": "tsc --noEmit",
+		"lint": "eslint .",
+		"lint:fix": "eslint . --fix",
+		"prep": "npm run typecheck && npm run lint && npm run test",
+		"test": "vitest run",
+		"test:integration": "vitest run --config vitest.integration.config.ts",
+		"db:up": "docker compose up -d",
+		"db:wait": "node scripts/wait-for-db.mjs",
+		"db:reset": "npm run db:wait && npm run db:schema",
+		"db:schema": "docker compose exec -T postgres psql -U billing -d billing -v ON_ERROR_STOP=1 -f /dev/stdin < database/schema.sql",
+		"db:test:reset": "npm run db:wait && (docker compose exec -T postgres psql -U billing -d billing -tc \"select 1 from pg_database where datname='billing_test'\" | grep -q 1 || docker compose exec -T postgres psql -U billing -d billing -c \"create database billing_test\") && docker compose exec -T postgres psql -U billing -d billing_test -v ON_ERROR_STOP=1 -f /dev/stdin < database/schema.sql"
+	},
+	"dependencies": {
+		"@ai-sdk/gateway": "4.0.152",
+		"@ai-sdk/provider": "4.0.39",
+		"ai": "7.0.179",
+		"cross-env": "10.1.0",
+		"next": "16.4.6",
+		"postgres": "4.1.1",
+		"react": "19.3.1",
+		"react-dom": "19.3.1"
+	},
+	"devDependencies": {
+		"@next/eslint-plugin-next": "^16.4.6",
+		"@svgr/webpack": "8.1.0",
+		"@types/node": "26.6.6",
+		"@types/react": "19.3.0",
+		"@types/react-dom": "19.3.0",
+		"eslint": "^9.39.1",
+		"eslint-config-codely": "^4.5.0",
+		"eslint-config-next": "^16.4.6",
+		"globals": "^17.14.0",
+		"sass": "1.108.2",
+		"typescript": "6.0.3",
+		"vite-tsconfig-paths": "^6.1.1",
+		"vitest": "5.1.1"
+	}
+}

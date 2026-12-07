@@ -133,11 +133,12 @@ export function GarmentSearch({
 					onQueryChange={setQuery}
 					onRefine={refine}
 				/>
-				<p className={styles.hint} role="status">
-					{hasInterpretationFailed
-						? "We could not understand your search right now. Try again in a moment."
-						: "We underline what we understood. Hover an underlined word to refine it."}
-				</p>
+				{hasInterpretationFailed ? (
+					<p className={styles.hint} role="status">
+						We could not understand your search right now. Try again
+						in a moment.
+					</p>
+				) : null}
 			</div>
 
 			<p className={styles.count}>

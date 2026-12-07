@@ -1,5 +1,4 @@
 import { retailContainer } from "@/contexts/backend/shared/infrastructure/RetailContainer";
-import { Badge } from "@/contexts/frontend/design-system/atoms/Badge";
 import { GarmentSearch } from "@/contexts/frontend/retail/sections/garment-search/GarmentSearch";
 import { PageHeader } from "@/contexts/frontend/retail/sections/PageHeader";
 
@@ -22,13 +21,6 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
 		}),
 		retailContainer.catalogFacetsLister.list(),
 	]);
-	const collectionProducts = products.filter(
-		(product) => !collection || product.collection === collection,
-	);
-	const totalStock = collectionProducts.reduce(
-		(total, product) => total + product.totalOnlineStock,
-		0,
-	);
 
 	return (
 		<main>
@@ -40,17 +32,6 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
 					collection
 						? `All the best of the ${collection} collection, with no technical debt.`
 						: "Production-ready garments, with no legacy seams. Describe what you are looking for, and we deploy straight to your wardrobe."
-				}
-				aside={
-					<div className={styles.summary}>
-						<Badge color="alt-1">Active collection</Badge>
-						<p className={styles.summaryCount}>
-							{collectionProducts.length} products
-						</p>
-						<p className={styles.summaryDetail}>
-							{totalStock} units ready to ship.
-						</p>
-					</div>
 				}
 			/>
 

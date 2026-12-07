@@ -18,4 +18,4 @@ curl "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/ai/ru
         "instructions": "The total amount the customer paid: the product price plus the customs fee."
       }
     }
-  }' | jq '.result.answers | map_values({value, confidence, p_null})'
+  }' | jq '.result.answers'

@@ -11,4 +11,4 @@ curl "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/ai/ru
       "total": { "type": "number" },
       "lines": { "type": "list", "items": "text" }
     }
-  }' | jq '.result.answers | map_values({value, confidence, p_null})'
+  }' | jq '.result.answers'

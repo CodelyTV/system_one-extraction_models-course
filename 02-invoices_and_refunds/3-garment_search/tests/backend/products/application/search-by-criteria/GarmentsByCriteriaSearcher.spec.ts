@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import { GarmentsByCriteriaSearcher } from "@/contexts/backend/products/application/garment-search/search/GarmentsByCriteriaSearcher";
 import { toProductResponse } from "@/contexts/backend/products/application/ProductResponse";
-import type { GarmentSearchCriteria } from "@/contexts/backend/products/domain/garment-search/GarmentSearchCriteria";
+import { GarmentsByCriteriaSearcher } from "@/contexts/backend/products/application/search-by-criteria/GarmentsByCriteriaSearcher";
+import type { GarmentSearchCriteria } from "@/contexts/backend/products/domain/GarmentSearchCriteria";
 import type { ProductRepository } from "@/contexts/backend/products/domain/ProductRepository";
 
 import { Mock } from "../../../../shared/Mock";

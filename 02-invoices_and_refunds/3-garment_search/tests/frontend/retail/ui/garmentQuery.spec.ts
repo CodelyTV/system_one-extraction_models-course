@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { GarmentQueryPart } from "@/contexts/backend/products/domain/garment-search/GarmentQueryPart";
+import type { GarmentQueryPart } from "@/contexts/backend/products/domain/GarmentQueryPart";
 import {
 	criteriaOf,
 	partsStillWritten,

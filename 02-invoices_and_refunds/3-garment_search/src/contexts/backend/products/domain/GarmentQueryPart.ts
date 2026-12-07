@@ -1,8 +1,7 @@
-import type { Size } from "../ProductVariant";
+import type { GarmentQueryRange } from "./GarmentQueryMention";
+import type { Size } from "./ProductVariant";
 
-type QueryRange = { start: number; end: number };
-
-export type GarmentQueryPart = QueryRange &
+export type GarmentQueryPart = GarmentQueryRange &
 	(
 		| { facet: "category"; categories: string[] }
 		| { facet: "color"; colors: string[] }

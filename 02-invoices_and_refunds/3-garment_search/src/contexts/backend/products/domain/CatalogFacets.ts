@@ -1,5 +1,5 @@
-import type { Product, ProductColor } from "../Product";
-import { type Size, sizeOrder } from "../ProductVariant";
+import type { Product, ProductColor } from "./Product";
+import { type Size, sizeOrder } from "./ProductVariant";
 
 export type CatalogFacets = {
 	categories: string[];

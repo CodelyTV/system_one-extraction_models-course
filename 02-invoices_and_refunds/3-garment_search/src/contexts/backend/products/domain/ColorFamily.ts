@@ -1,4 +1,4 @@
-import type { ProductColor } from "../Product";
+import type { ProductColor } from "./Product";
 
 type Shade = { hue: number; saturation: number; lightness: number };
 

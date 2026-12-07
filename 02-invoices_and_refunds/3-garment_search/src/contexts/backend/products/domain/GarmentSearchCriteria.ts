@@ -1,4 +1,4 @@
-import type { Size } from "../ProductVariant";
+import type { Size } from "./ProductVariant";
 
 export type GarmentSearchCriteria = {
 	categories: string[];

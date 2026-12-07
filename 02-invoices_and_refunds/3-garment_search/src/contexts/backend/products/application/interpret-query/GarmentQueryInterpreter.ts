@@ -1,7 +1,7 @@
-import { GarmentCatalog } from "../../../domain/garment-search/GarmentCatalog";
-import type { GarmentQueryMentionsExtractor } from "../../../domain/garment-search/GarmentQueryMentionsExtractor";
-import type { GarmentQueryPart } from "../../../domain/garment-search/GarmentQueryPart";
-import type { ProductRepository } from "../../../domain/ProductRepository";
+import { GarmentCatalog } from "../../domain/GarmentCatalog";
+import type { GarmentQueryMentionsExtractor } from "../../domain/GarmentQueryMentionsExtractor";
+import type { GarmentQueryPart } from "../../domain/GarmentQueryPart";
+import type { ProductRepository } from "../../domain/ProductRepository";
 
 export class GarmentQueryInterpreter {
 	constructor(

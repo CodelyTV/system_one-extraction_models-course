@@ -1,6 +1,6 @@
-import type { GarmentSearchCriteria } from "../../../domain/garment-search/GarmentSearchCriteria";
-import type { ProductRepository } from "../../../domain/ProductRepository";
-import { type ProductResponse, toProductResponse } from "../../ProductResponse";
+import type { GarmentSearchCriteria } from "../../domain/GarmentSearchCriteria";
+import type { ProductRepository } from "../../domain/ProductRepository";
+import { type ProductResponse, toProductResponse } from "../ProductResponse";
 
 export class GarmentsByCriteriaSearcher {
 	constructor(private readonly repository: ProductRepository) {}

@@ -5,8 +5,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { interpretGarmentQuery } from "@/app/actions/garment-search/interpretGarmentQuery";
 import { searchGarments } from "@/app/actions/garment-search/searchGarments";
 import type { ProductResponse } from "@/contexts/backend/products/application/ProductResponse";
-import type { CatalogFacets } from "@/contexts/backend/products/domain/garment-search/CatalogFacets";
-import type { GarmentQueryPart } from "@/contexts/backend/products/domain/garment-search/GarmentQueryPart";
+import type { CatalogFacets } from "@/contexts/backend/products/domain/CatalogFacets";
+import type { GarmentQueryPart } from "@/contexts/backend/products/domain/GarmentQueryPart";
 
 import {
 	criteriaOf,

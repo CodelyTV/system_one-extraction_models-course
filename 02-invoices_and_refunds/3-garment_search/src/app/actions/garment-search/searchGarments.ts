@@ -1,7 +1,7 @@
 "use server";
 
 import type { ProductResponse } from "@/contexts/backend/products/application/ProductResponse";
-import type { GarmentSearchCriteria } from "@/contexts/backend/products/domain/garment-search/GarmentSearchCriteria";
+import type { GarmentSearchCriteria } from "@/contexts/backend/products/domain/GarmentSearchCriteria";
 import {
 	type Size,
 	sizeOrder,

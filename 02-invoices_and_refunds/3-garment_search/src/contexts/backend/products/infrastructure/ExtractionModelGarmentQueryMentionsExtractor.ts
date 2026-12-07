@@ -4,8 +4,11 @@ import {
 	type Experimental_ExtractionModel as ExtractionModel,
 } from "ai";
 
-import type { GarmentQueryMention } from "../domain/garment-search/GarmentQueryMention";
-import { GarmentQueryMentionsExtractor } from "../domain/garment-search/GarmentQueryMentionsExtractor";
+import type {
+	GarmentQueryMention,
+	GarmentQueryRange,
+} from "../domain/GarmentQueryMention";
+import { GarmentQueryMentionsExtractor } from "../domain/GarmentQueryMentionsExtractor";
 
 export const garmentQueryFields = {
 	garment: {
@@ -32,8 +35,6 @@ type Answer<Value> = {
 	source?: { type: "text"; start: number; end: number } | { type: "file" };
 };
 
-type Written<Value> = { value: Value; start: number; end: number };
-
 export class ExtractionModelGarmentQueryMentionsExtractor extends GarmentQueryMentionsExtractor {
 	constructor(private readonly model: ExtractionModel) {
 		super();
@@ -47,64 +48,47 @@ export class ExtractionModelGarmentQueryMentionsExtractor extends GarmentQueryMe
 			maxRetries: 0,
 		});
 
-		const garment = this.writtenInQuery(answers.garment);
-		const color = this.writtenInQuery(answers.color);
-		const size = this.writtenInQuery(answers.size);
-		const maxPrice = this.writtenInQuery(answers.max_price);
-
-		const mentions: GarmentQueryMention[] = [];
-
-		if (garment) {
-			mentions.push({
+		const mentions = [
+			this.mentionOf(answers.garment, (words, range) => ({
 				facet: "category",
-				start: garment.start,
-				end: garment.end,
-				words: garment.value,
-			});
-		}
-
-		if (color) {
-			mentions.push({
+				words,
+				...range,
+			})),
+			this.mentionOf(answers.color, (words, range) => ({
 				facet: "color",
-				start: color.start,
-				end: color.end,
-				words: color.value,
-			});
-		}
-
-		if (size) {
-			mentions.push({
+				words,
+				...range,
+			})),
+			this.mentionOf(answers.size, (words, range) => ({
 				facet: "size",
-				start: size.start,
-				end: size.end,
-				words: size.value,
-			});
-		}
-
-		if (maxPrice) {
-			mentions.push({
+				words,
+				...range,
+			})),
+			this.mentionOf(answers.max_price, (amount, range) => ({
 				facet: "maxPrice",
-				start: maxPrice.start,
-				end: maxPrice.end,
-				amount: maxPrice.value,
-			});
-		}
+				amount,
+				...range,
+			})),
+		].filter((mention) => mention !== null);
 
 		return this.withoutOverlaps(mentions);
 	}
 
-	private writtenInQuery<Value>(
+	private mentionOf<Value>(
 		answer: Answer<Value>,
-	): Written<Value> | null {
+		toMention: (
+			value: Value,
+			range: GarmentQueryRange,
+		) => GarmentQueryMention,
+	): GarmentQueryMention | null {
 		if (answer.value === null || answer.source?.type !== "text") {
 			return null;
 		}
 
-		return {
-			value: answer.value,
+		return toMention(answer.value, {
 			start: answer.source.start,
 			end: answer.source.end,
-		};
+		});
 	}
 
 	private withoutOverlaps(

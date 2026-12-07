@@ -1,5 +1,5 @@
-import type { CatalogFacets } from "@/contexts/backend/products/domain/garment-search/CatalogFacets";
-import type { GarmentQueryPart } from "@/contexts/backend/products/domain/garment-search/GarmentQueryPart";
+import type { CatalogFacets } from "@/contexts/backend/products/domain/CatalogFacets";
+import type { GarmentQueryPart } from "@/contexts/backend/products/domain/GarmentQueryPart";
 
 import { formatMoney } from "../../ui/format";
 

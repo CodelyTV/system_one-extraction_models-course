@@ -1,6 +1,6 @@
 "use server";
 
-import type { GarmentQueryPart } from "@/contexts/backend/products/domain/garment-search/GarmentQueryPart";
+import type { GarmentQueryPart } from "@/contexts/backend/products/domain/GarmentQueryPart";
 import { retailContainer } from "@/contexts/backend/shared/infrastructure/RetailContainer";
 
 const maxQueryLength = 200;

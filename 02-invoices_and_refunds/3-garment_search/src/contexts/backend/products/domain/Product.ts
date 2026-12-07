@@ -1,6 +1,6 @@
 import { Money, type MoneyPrimitives } from "@/contexts/shared/domain/Money";
 
-import type { GarmentSearchCriteria } from "./garment-search/GarmentSearchCriteria";
+import type { GarmentSearchCriteria } from "./GarmentSearchCriteria";
 import { ProductId } from "./ProductId";
 import {
 	ProductVariant,

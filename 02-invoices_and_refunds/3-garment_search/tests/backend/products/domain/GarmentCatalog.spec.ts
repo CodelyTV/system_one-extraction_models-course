@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { GarmentCatalog } from "@/contexts/backend/products/domain/garment-search/GarmentCatalog";
+import { catalogFacetsOf } from "@/contexts/backend/products/domain/CatalogFacets";
+import { GarmentCatalog } from "@/contexts/backend/products/domain/GarmentCatalog";
 
 import { ProductMother } from "./ProductMother";
 import { ProductVariantMother } from "./ProductVariantMother";
@@ -12,7 +13,7 @@ const variant = (
 ): ReturnType<typeof ProductVariantMother.createPrimitives> =>
 	ProductVariantMother.createPrimitives({ color, colorHex, size });
 
-const catalog = new GarmentCatalog([
+const products = [
 	ProductMother.create({
 		name: "Aggregate Hoodie",
 		category: "Sweatshirts",
@@ -33,13 +34,15 @@ const catalog = new GarmentCatalog([
 			variant("Moss", "#6d7a4f", "M"),
 		],
 	}),
-]);
+];
+
+const catalog = new GarmentCatalog(products);
 
 const at = { start: 0, end: 5 };
 
 describe("GarmentCatalog should", () => {
 	it("list what the shopper can choose from", () => {
-		expect(catalog.facets()).toEqual({
+		expect(catalogFacetsOf(products)).toEqual({
 			categories: ["Sweatshirts", "Trousers"],
 			colors: [
 				{ name: "Black", hex: "#1a1a1a" },
@@ -79,7 +82,11 @@ describe("GarmentCatalog should", () => {
 	it("find every catalogue color of the family the shopper asks for", () => {
 		expect(
 			catalog.partFor({ ...at, facet: "color", words: "blue" }),
-		).toEqual({ ...at, facet: "color", colors: ["Navy", "Sky"] });
+		).toEqual({
+			...at,
+			facet: "color",
+			colors: ["Navy", "Sky"],
+		});
 	});
 
 	it("keep only the dark colors of the family when the shopper asks so", () => {
@@ -91,15 +98,27 @@ describe("GarmentCatalog should", () => {
 	it("find the size by its code or by its name", () => {
 		expect(
 			catalog.partFor({ ...at, facet: "size", words: "size M" }),
-		).toEqual({ ...at, facet: "size", sizes: ["M"] });
+		).toEqual({
+			...at,
+			facet: "size",
+			sizes: ["M"],
+		});
 		expect(
 			catalog.partFor({ ...at, facet: "size", words: "large" }),
-		).toEqual({ ...at, facet: "size", sizes: ["L"] });
+		).toEqual({
+			...at,
+			facet: "size",
+			sizes: ["L"],
+		});
 	});
 
 	it("keep the budget the shopper states", () => {
 		expect(
 			catalog.partFor({ ...at, facet: "maxPrice", amount: 90 }),
-		).toEqual({ ...at, facet: "maxPrice", maxPrice: 90 });
+		).toEqual({
+			...at,
+			facet: "maxPrice",
+			maxPrice: 90,
+		});
 	});
 });

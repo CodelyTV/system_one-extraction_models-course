@@ -2,11 +2,11 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
-import type { CatalogFacets } from "@/contexts/backend/products/domain/garment-search/CatalogFacets";
+import type { CatalogFacets } from "@/contexts/backend/products/domain/CatalogFacets";
 import type {
 	GarmentQueryFacet,
 	GarmentQueryPart,
-} from "@/contexts/backend/products/domain/garment-search/GarmentQueryPart";
+} from "@/contexts/backend/products/domain/GarmentQueryPart";
 
 import { segmentsOf } from "../../ui/garmentQuery";
 

@@ -1,5 +1,5 @@
-import type { GarmentQueryPart } from "@/contexts/backend/products/domain/garment-search/GarmentQueryPart";
-import type { GarmentSearchCriteria } from "@/contexts/backend/products/domain/garment-search/GarmentSearchCriteria";
+import type { GarmentQueryPart } from "@/contexts/backend/products/domain/GarmentQueryPart";
+import type { GarmentSearchCriteria } from "@/contexts/backend/products/domain/GarmentSearchCriteria";
 
 export type QuerySegment = { text: string; part: GarmentQueryPart | null };
 

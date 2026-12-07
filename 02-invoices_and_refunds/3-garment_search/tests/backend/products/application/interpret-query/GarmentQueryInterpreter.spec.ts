@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { GarmentQueryInterpreter } from "@/contexts/backend/products/application/garment-search/interpret/GarmentQueryInterpreter";
-import type { GarmentQueryMentionsExtractor } from "@/contexts/backend/products/domain/garment-search/GarmentQueryMentionsExtractor";
+import { GarmentQueryInterpreter } from "@/contexts/backend/products/application/interpret-query/GarmentQueryInterpreter";
+import type { GarmentQueryMentionsExtractor } from "@/contexts/backend/products/domain/GarmentQueryMentionsExtractor";
 import type { ProductRepository } from "@/contexts/backend/products/domain/ProductRepository";
 
 import { Mock } from "../../../../shared/Mock";

@@ -10,13 +10,13 @@ import { UserOrdersLister } from "@/contexts/backend/orders/application/list-min
 import { OrderPlacer } from "@/contexts/backend/orders/application/place/OrderPlacer";
 import { PostgresOrderRepository } from "@/contexts/backend/orders/infrastructure/PostgresOrderRepository";
 import { CategoriesLister } from "@/contexts/backend/products/application/categories/CategoriesLister";
+import { CatalogFacetsLister } from "@/contexts/backend/products/application/facets/CatalogFacetsLister";
 import { ProductFinder } from "@/contexts/backend/products/application/find/ProductFinder";
-import { CatalogFacetsLister } from "@/contexts/backend/products/application/garment-search/facets/CatalogFacetsLister";
-import { GarmentQueryInterpreter } from "@/contexts/backend/products/application/garment-search/interpret/GarmentQueryInterpreter";
-import { GarmentsByCriteriaSearcher } from "@/contexts/backend/products/application/garment-search/search/GarmentsByCriteriaSearcher";
+import { GarmentQueryInterpreter } from "@/contexts/backend/products/application/interpret-query/GarmentQueryInterpreter";
 import { InventoryLister } from "@/contexts/backend/products/application/inventory/InventoryLister";
 import { LowStockLister } from "@/contexts/backend/products/application/low-stock/LowStockLister";
 import { ProductsSearcher } from "@/contexts/backend/products/application/search/ProductsSearcher";
+import { GarmentsByCriteriaSearcher } from "@/contexts/backend/products/application/search-by-criteria/GarmentsByCriteriaSearcher";
 import { ExtractionModelGarmentQueryMentionsExtractor } from "@/contexts/backend/products/infrastructure/ExtractionModelGarmentQueryMentionsExtractor";
 import { PostgresProductRepository } from "@/contexts/backend/products/infrastructure/PostgresProductRepository";
 import { ProductReviewCreator } from "@/contexts/backend/reviews/application/create/ProductReviewCreator";

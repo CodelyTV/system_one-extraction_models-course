@@ -39,6 +39,9 @@ type RefundClaimRow = {
 	extraction_ms: number | null;
 	decision_ms: number | null;
 	reply_ms: number | null;
+	extraction_cost_usd: number | null;
+	decision_cost_usd: number | null;
+	reply_cost_usd: number | null;
 	failed_step: RefundClaimFailedStep | null;
 	failure_message: string | null;
 	resolved_at: Date | null;
@@ -61,6 +64,7 @@ export class PostgresRefundClaimRepository
 			decision,
 			reply,
 			timings,
+			costs,
 			failure,
 			resolvedAt,
 		} = claim.toPrimitives();
@@ -73,6 +77,7 @@ export class PostgresRefundClaimRepository
 				days_since_purchase, is_within_window, is_within_automatic_limit, missing_facts,
 				outcome, reason, decided_by, confidence, reply,
 				extraction_ms, decision_ms, reply_ms,
+				extraction_cost_usd, decision_cost_usd, reply_cost_usd,
 				failed_step, failure_message, resolved_at
 			)
 			values (
@@ -102,6 +107,9 @@ export class PostgresRefundClaimRepository
 				${timings.extractionMs},
 				${timings.decisionMs},
 				${timings.replyMs},
+				${costs.extractionUsd},
+				${costs.decisionUsd},
+				${costs.replyUsd},
 				${failure?.step ?? null},
 				${failure?.message ?? null},
 				${resolvedAt}
@@ -126,6 +134,9 @@ export class PostgresRefundClaimRepository
 				extraction_ms = excluded.extraction_ms,
 				decision_ms = excluded.decision_ms,
 				reply_ms = excluded.reply_ms,
+				extraction_cost_usd = excluded.extraction_cost_usd,
+				decision_cost_usd = excluded.decision_cost_usd,
+				reply_cost_usd = excluded.reply_cost_usd,
 				failed_step = excluded.failed_step,
 				failure_message = excluded.failure_message,
 				resolved_at = excluded.resolved_at
@@ -160,7 +171,11 @@ export class PostgresRefundClaimRepository
 			purchase_date::text as purchase_date, invoice_number, customer_language,
 			days_since_purchase, is_within_window, is_within_automatic_limit, missing_facts,
 			outcome, reason, decided_by, confidence::float8 as confidence, reply,
-			extraction_ms, decision_ms, reply_ms, failed_step, failure_message, resolved_at
+			extraction_ms, decision_ms, reply_ms,
+			extraction_cost_usd::float8 as extraction_cost_usd,
+			decision_cost_usd::float8 as decision_cost_usd,
+			reply_cost_usd::float8 as reply_cost_usd,
+			failed_step, failure_message, resolved_at
 		`;
 	}
 
@@ -213,6 +228,11 @@ export class PostgresRefundClaimRepository
 				extractionMs: row.extraction_ms,
 				decisionMs: row.decision_ms,
 				replyMs: row.reply_ms,
+			},
+			costs: {
+				extractionUsd: row.extraction_cost_usd,
+				decisionUsd: row.decision_cost_usd,
+				replyUsd: row.reply_cost_usd,
 			},
 			failure:
 				row.failed_step === null || row.failure_message === null

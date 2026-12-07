@@ -1,5 +1,6 @@
 import { ClaimedPurchase } from "@/contexts/backend/refunds/domain/ClaimedPurchase";
 import { RefundClaim } from "@/contexts/backend/refunds/domain/RefundClaim";
+import { RefundClaimCosts } from "@/contexts/backend/refunds/domain/RefundClaimCosts";
 import type { RefundClaimFailure } from "@/contexts/backend/refunds/domain/RefundClaimFailure";
 import { RefundClaimId } from "@/contexts/backend/refunds/domain/RefundClaimId";
 import type { RefundClaimStatus } from "@/contexts/backend/refunds/domain/RefundClaimStatus";
@@ -23,6 +24,7 @@ type RefundClaimParams = {
 	decision: RefundDecision | null;
 	reply: string | null;
 	timings: RefundClaimTimings;
+	costs: RefundClaimCosts;
 	failure: RefundClaimFailure | null;
 	resolvedAt: string | null;
 };
@@ -44,6 +46,7 @@ export class RefundClaimMother {
 			decision: null,
 			reply: null,
 			timings: RefundClaimTimings.none(),
+			costs: RefundClaimCosts.none(),
 			failure: null,
 			resolvedAt: null,
 			...params,
@@ -62,6 +65,7 @@ export class RefundClaimMother {
 			claim.decision,
 			claim.reply,
 			claim.timings,
+			claim.costs,
 			claim.failure,
 			claim.resolvedAt,
 		);
@@ -102,6 +106,7 @@ export class RefundClaimMother {
 			status: "purchase_extracted",
 			purchase: RefundClaimMother.brokenCablesPurchase(),
 			timings: new RefundClaimTimings(1700, null, null),
+			costs: new RefundClaimCosts(0.004, null, null),
 			...params,
 		});
 	}
@@ -121,6 +126,7 @@ export class RefundClaimMother {
 			status: "decided",
 			decision: RefundClaimMother.approvedDecision(),
 			timings: new RefundClaimTimings(1700, 280, null),
+			costs: new RefundClaimCosts(0.004, 0.0001, null),
 			...params,
 		});
 	}
@@ -130,6 +136,7 @@ export class RefundClaimMother {
 			status: "resolved",
 			reply: "Hi Marta, your refund is approved.",
 			timings: new RefundClaimTimings(1700, 280, 1800),
+			costs: new RefundClaimCosts(0.004, 0.0001, 0.0002),
 			resolvedAt: "2026-11-25T10:00:05.000Z",
 			...params,
 		});

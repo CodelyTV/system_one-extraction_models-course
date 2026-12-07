@@ -42,6 +42,11 @@ export type RefundClaimView = {
 		decisionMs: number | null;
 		replyMs: number | null;
 	};
+	costs: {
+		extractionUsd: number | null;
+		decisionUsd: number | null;
+		replyUsd: number | null;
+	};
 	failure: { step: "extract" | "decide" | "write"; message: string } | null;
 	resolvedAt: string | null;
 };
@@ -116,7 +121,7 @@ export const sampleRefundClaims: SampleRefundClaim[] = [
 		invoiceFile: "brisa-catering.png",
 	},
 	{
-		label: "Over the limit",
+		label: "Cracked",
 		customerName: "Codely Learning",
 		message:
 			"One of the two standing desks arrived with a cracked leg and it wobbles. Please refund that desk.",
@@ -151,4 +156,14 @@ export function formatAmount(
 
 export function formatSeconds(milliseconds: number): string {
 	return `${(milliseconds / 1000).toFixed(1)} s`;
+}
+
+const usdFormat = new Intl.NumberFormat("en-US", {
+	style: "currency",
+	currency: "USD",
+	maximumSignificantDigits: 2,
+});
+
+export function formatUsd(usd: number): string {
+	return usdFormat.format(usd);
 }

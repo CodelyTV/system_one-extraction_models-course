@@ -30,7 +30,11 @@ class FakeExtractionModel implements ExtractionModelV4 {
 	async doExtract(options: ExtractionCallOptions): Promise<ExtractionResult> {
 		this.lastCall = options;
 
-		return { answers: this.answers, warnings: [] };
+		return {
+			answers: this.answers,
+			warnings: [],
+			providerMetadata: { cloudflare: { costUsd: 0.004 } },
+		};
 	}
 }
 
@@ -64,8 +68,8 @@ describe("ExtractionModelClaimedPurchaseExtractor should", () => {
 			type: "file",
 			mediaType: "image/png",
 		});
-		expect(purchase).toEqual(
-			new ClaimedPurchase(
+		expect(purchase).toEqual({
+			result: new ClaimedPurchase(
 				"USB-C cable",
 				25,
 				"USD",
@@ -73,6 +77,7 @@ describe("ExtractionModelClaimedPurchaseExtractor should", () => {
 				"PF-88213",
 				"en",
 			),
-		);
+			costUsd: 0.004,
+		});
 	});
 });

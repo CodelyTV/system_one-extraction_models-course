@@ -23,7 +23,11 @@ class FakeDecisionModel implements DecisionModelV4 {
 	async doDecide(options: DecisionCallOptions): Promise<DecisionResult> {
 		this.lastCall = options;
 
-		return { answers: this.result, warnings: [] };
+		return {
+			answers: this.result,
+			warnings: [],
+			providerMetadata: { gateway: { gatewayCost: "0.000112936" } },
+		};
 	}
 }
 
@@ -54,8 +58,14 @@ describe("DecisionModelRefundOutcomeDecider should", () => {
 			"outcome",
 			"reason",
 		]);
-		expect(decision).toEqual(
-			new RefundDecision("approve", "defective", "decision_model", 0.96),
-		);
+		expect(decision).toEqual({
+			result: new RefundDecision(
+				"approve",
+				"defective",
+				"decision_model",
+				0.96,
+			),
+			costUsd: 0.000112936,
+		});
 	});
 });

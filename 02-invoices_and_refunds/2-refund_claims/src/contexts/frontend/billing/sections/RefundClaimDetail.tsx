@@ -7,6 +7,7 @@ import {
 	badgeOf,
 	formatAmount,
 	formatSeconds,
+	formatUsd,
 	isInProgress,
 	outcomeLabels,
 	type RefundClaimView,
@@ -21,6 +22,7 @@ type CascadeStep = {
 	verb: string;
 	model: string;
 	durationMs: number | null;
+	costUsd: number | null;
 	tone: string;
 	state: StepState;
 };
@@ -82,7 +84,7 @@ function stateOf(
 }
 
 function cascadeOf(claim: RefundClaimView): CascadeStep[] {
-	const { timings, decision } = claim;
+	const { timings, costs, decision } = claim;
 	const isDecidedByCode = decision?.decidedBy === "policy";
 	const done = [
 		claim.purchase !== null,
@@ -101,6 +103,7 @@ function cascadeOf(claim: RefundClaimView): CascadeStep[] {
 			verb: "Extract",
 			model: "Clairic",
 			durationMs: timings.extractionMs,
+			costUsd: claim.purchase === null ? null : costs.extractionUsd,
 			tone: styles.extract,
 			state: states[0],
 		},
@@ -108,6 +111,7 @@ function cascadeOf(claim: RefundClaimView): CascadeStep[] {
 			verb: "Calculate",
 			model: "Our code",
 			durationMs: claim.policyCheck === null ? null : 0,
+			costUsd: claim.policyCheck === null ? null : 0,
 			tone: styles.calculate,
 			state: states[1],
 		},
@@ -115,6 +119,8 @@ function cascadeOf(claim: RefundClaimView): CascadeStep[] {
 			verb: "Decide",
 			model: "Jev",
 			durationMs: isDecidedByCode ? null : timings.decisionMs,
+			costUsd:
+				isDecidedByCode || decision === null ? null : costs.decisionUsd,
 			tone: styles.decide,
 			state: isDecidedByCode ? "skipped" : states[2],
 		},
@@ -122,6 +128,7 @@ function cascadeOf(claim: RefundClaimView): CascadeStep[] {
 			verb: "Write",
 			model: "GPT-6 Luna",
 			durationMs: timings.replyMs,
+			costUsd: claim.reply === null ? null : costs.replyUsd,
 			tone: styles.write,
 			state: states[3],
 		},
@@ -130,6 +137,39 @@ function cascadeOf(claim: RefundClaimView): CascadeStep[] {
 
 function stepNumber(index: number): string {
 	return String(index + 1).padStart(2, "0");
+}
+
+function Bar({
+	steps,
+	weightOf,
+	labelOf,
+}: {
+	steps: CascadeStep[];
+	weightOf: (step: CascadeStep) => number | null;
+	labelOf: (weight: number) => string;
+}) {
+	const total = steps.reduce((sum, step) => sum + (weightOf(step) ?? 0), 0);
+
+	return (
+		<div className={styles.bar} aria-hidden="true">
+			{steps.map((step) => {
+				const weight = weightOf(step);
+
+				return (
+					weight !== null && (
+						<span
+							key={step.verb}
+							className={classNames(styles.segment, step.tone)}
+							style={{
+								flexGrow: total > 0 ? weight / total : 0,
+							}}
+							title={`${step.model}: ${labelOf(weight)}`}
+						/>
+					)
+				);
+			})}
+		</div>
+	);
 }
 
 function Cascade({ steps }: { steps: CascadeStep[] }) {
@@ -163,18 +203,27 @@ function Cascade({ steps }: { steps: CascadeStep[] }) {
 					</li>
 				))}
 			</ol>
-			<div className={styles.timeline} aria-hidden="true">
-				{steps
-					.filter((step) => step.durationMs !== null)
-					.map((step) => (
-						<span
-							key={step.verb}
-							className={classNames(styles.segment, step.tone)}
-							style={{ flexGrow: step.durationMs ?? 0 }}
-							title={`${step.model}: ${formatSeconds(step.durationMs ?? 0)}`}
-						/>
-					))}
-			</div>
+			<Bar
+				steps={steps}
+				weightOf={(step) => step.durationMs}
+				labelOf={formatSeconds}
+			/>
+			<ul className={styles.costs} aria-label="Cost of each step">
+				{steps.map((step) => (
+					<li key={step.verb} className={styles.cost}>
+						{step.costUsd === null ? (
+							<span className={styles.costPending}>—</span>
+						) : (
+							formatUsd(step.costUsd)
+						)}
+					</li>
+				))}
+			</ul>
+			<Bar
+				steps={steps}
+				weightOf={(step) => step.costUsd}
+				labelOf={formatUsd}
+			/>
 		</section>
 	);
 }
@@ -248,6 +297,10 @@ export function RefundClaimDetail({ claim }: { claim: RefundClaimView }) {
 		(timings.extractionMs ?? 0) +
 		(timings.decisionMs ?? 0) +
 		(timings.replyMs ?? 0);
+	const totalUsd =
+		(claim.costs.extractionUsd ?? 0) +
+		(claim.costs.decisionUsd ?? 0) +
+		(claim.costs.replyUsd ?? 0);
 	const badge = badgeOf(claim);
 
 	return (
@@ -264,7 +317,8 @@ export function RefundClaimDetail({ claim }: { claim: RefundClaimView }) {
 						Received {claim.receivedOn} ·{" "}
 						{claim.status === "resolved"
 							? `resolved in ${formatSeconds(totalMs)}`
-							: `${formatSeconds(totalMs)} so far`}
+							: `${formatSeconds(totalMs)} so far`}{" "}
+						· {formatUsd(totalUsd)}
 					</p>
 				</div>
 				<span className={styles[badge.tone]}>{badge.label}</span>

@@ -26,7 +26,7 @@ export class RefundClaimPurchaseExtractor {
 		const startedAt = this.clock.now();
 
 		try {
-			const purchase = await this.extractor.extract(
+			const { result: purchase, costUsd } = await this.extractor.extract(
 				claim.message,
 				claim.invoicePhoto,
 				claim.receivedOn,
@@ -35,6 +35,7 @@ export class RefundClaimPurchaseExtractor {
 			claim.recordPurchase(
 				purchase,
 				RefundClaimTimings.elapsedMs(startedAt, this.clock.now()),
+				costUsd,
 			);
 		} catch (error) {
 			claim.fail(RefundClaimFailure.of("extract", error));

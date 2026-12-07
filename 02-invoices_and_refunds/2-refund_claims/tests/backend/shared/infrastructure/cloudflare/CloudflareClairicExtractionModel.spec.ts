@@ -131,6 +131,9 @@ describe("CloudflareClairicExtractionModel should", () => {
 			inputTokens: 124_090,
 			outputTokens: 373,
 		});
+		expect(result.providerMetadata).toEqual({
+			cloudflare: { passes: 16, costUsd: 0.0297816 },
+		});
 	});
 
 	it("fail with a retryable API call error when the spend limit is reached", async () => {

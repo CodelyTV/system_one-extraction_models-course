@@ -1,4 +1,5 @@
 import type { ClaimedPurchase } from "./ClaimedPurchase";
+import type { CostedResult } from "./CostedResult";
 import type { RefundDecision } from "./RefundDecision";
 import type { RefundPolicyCheck } from "./RefundPolicyCheck";
 
@@ -8,5 +9,5 @@ export abstract class RefundReplyWriter {
 		purchase: ClaimedPurchase,
 		policyCheck: RefundPolicyCheck,
 		decision: RefundDecision,
-	): Promise<string>;
+	): Promise<CostedResult<string>>;
 }

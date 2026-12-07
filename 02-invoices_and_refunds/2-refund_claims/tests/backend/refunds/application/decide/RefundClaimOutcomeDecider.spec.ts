@@ -2,6 +2,7 @@ import { beforeEach, describe, it, vi } from "vitest";
 
 import { RefundClaimOutcomeDecider } from "@/contexts/backend/refunds/application/decide/RefundClaimOutcomeDecider";
 import { ClaimedPurchase } from "@/contexts/backend/refunds/domain/ClaimedPurchase";
+import { RefundClaimCosts } from "@/contexts/backend/refunds/domain/RefundClaimCosts";
 import { RefundClaimDecidedDomainEvent } from "@/contexts/backend/refunds/domain/RefundClaimDecidedDomainEvent";
 import { RefundClaimFailure } from "@/contexts/backend/refunds/domain/RefundClaimFailure";
 import type { RefundClaimRepository } from "@/contexts/backend/refunds/domain/RefundClaimRepository";
@@ -34,7 +35,10 @@ describe("RefundClaimOutcomeDecider should", () => {
 
 	it("let the decision model apply the policy to the calculated facts", async () => {
 		repository.searchShouldReturn(RefundClaimMother.eligibilityChecked());
-		decider.decideShouldReturn(RefundClaimMother.approvedDecision());
+		decider.decideShouldReturn({
+			result: RefundClaimMother.approvedDecision(),
+			costUsd: 0.0001,
+		});
 
 		await outcomeDecider.decide(RefundClaimMother.id);
 
@@ -80,6 +84,7 @@ describe("RefundClaimOutcomeDecider should", () => {
 				purchase: phoneCase,
 				policyCheck: missingProduct,
 				decision: RefundDecision.escalateForMissingFacts(),
+				costs: new RefundClaimCosts(0.004, 0, null),
 			}),
 		);
 		eventBus.expectPublishToHaveBeenCalledWith([

@@ -9,6 +9,10 @@ import {
 	ClaimedPurchase,
 	type ClaimedPurchasePrimitives,
 } from "./ClaimedPurchase";
+import {
+	RefundClaimCosts,
+	type RefundClaimCostsPrimitives,
+} from "./RefundClaimCosts";
 import { RefundClaimCreatedDomainEvent } from "./RefundClaimCreatedDomainEvent";
 import { RefundClaimDecidedDomainEvent } from "./RefundClaimDecidedDomainEvent";
 import { RefundClaimEligibilityCheckedDomainEvent } from "./RefundClaimEligibilityCheckedDomainEvent";
@@ -47,6 +51,7 @@ export type RefundClaimPrimitives = {
 	decision: RefundDecisionPrimitives | null;
 	reply: string | null;
 	timings: RefundClaimTimingsPrimitives;
+	costs: RefundClaimCostsPrimitives;
 	failure: RefundClaimFailurePrimitives | null;
 	resolvedAt: string | null;
 };
@@ -65,6 +70,7 @@ export class RefundClaim extends AggregateRoot {
 		public decision: RefundDecision | null,
 		public reply: string | null,
 		public timings: RefundClaimTimings,
+		public costs: RefundClaimCosts,
 		public failure: RefundClaimFailure | null,
 		public resolvedAt: string | null,
 	) {
@@ -97,6 +103,7 @@ export class RefundClaim extends AggregateRoot {
 			null,
 			null,
 			RefundClaimTimings.none(),
+			RefundClaimCosts.none(),
 			null,
 			null,
 		);
@@ -126,6 +133,7 @@ export class RefundClaim extends AggregateRoot {
 				: RefundDecision.fromPrimitives(primitives.decision),
 			primitives.reply,
 			RefundClaimTimings.fromPrimitives(primitives.timings),
+			RefundClaimCosts.fromPrimitives(primitives.costs),
 			primitives.failure === null
 				? null
 				: RefundClaimFailure.fromPrimitives(primitives.failure),
@@ -133,9 +141,14 @@ export class RefundClaim extends AggregateRoot {
 		);
 	}
 
-	recordPurchase(purchase: ClaimedPurchase, extractionMs: number): void {
+	recordPurchase(
+		purchase: ClaimedPurchase,
+		extractionMs: number,
+		extractionUsd: number | null,
+	): void {
 		this.purchase = purchase;
 		this.timings = this.timings.withExtraction(extractionMs);
+		this.costs = this.costs.withExtraction(extractionUsd);
 		this.status = "purchase_extracted";
 
 		this.record(new RefundClaimPurchaseExtractedDomainEvent(this.id.value));
@@ -150,9 +163,14 @@ export class RefundClaim extends AggregateRoot {
 		);
 	}
 
-	recordDecision(decision: RefundDecision, decisionMs: number): void {
+	recordDecision(
+		decision: RefundDecision,
+		decisionMs: number,
+		decisionUsd: number | null,
+	): void {
 		this.decision = decision;
 		this.timings = this.timings.withDecision(decisionMs);
+		this.costs = this.costs.withDecision(decisionUsd);
 		this.status = "decided";
 
 		this.record(
@@ -164,11 +182,17 @@ export class RefundClaim extends AggregateRoot {
 		);
 	}
 
-	resolve(reply: string, replyMs: number, resolvedAt: string): void {
+	resolve(
+		reply: string,
+		replyMs: number,
+		replyUsd: number | null,
+		resolvedAt: string,
+	): void {
 		const decision = this.takenDecision();
 
 		this.reply = reply;
 		this.timings = this.timings.withReply(replyMs);
+		this.costs = this.costs.withReply(replyUsd);
 		this.resolvedAt = resolvedAt;
 		this.status = "resolved";
 
@@ -231,6 +255,7 @@ export class RefundClaim extends AggregateRoot {
 			decision: this.decision?.toPrimitives() ?? null,
 			reply: this.reply,
 			timings: this.timings.toPrimitives(),
+			costs: this.costs.toPrimitives(),
 			failure: this.failure?.toPrimitives() ?? null,
 			resolvedAt: this.resolvedAt,
 		};

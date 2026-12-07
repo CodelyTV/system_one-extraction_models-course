@@ -4,10 +4,12 @@ import {
 	type Experimental_ExtractionModel as ExtractionModel,
 } from "ai";
 
+import { modelCostUsd } from "@/contexts/backend/shared/infrastructure/modelCostUsd";
 import type { InvoicePhoto } from "@/contexts/shared/domain/InvoicePhoto";
 
 import { ClaimedPurchase } from "../domain/ClaimedPurchase";
 import { ClaimedPurchaseExtractor } from "../domain/ClaimedPurchaseExtractor";
+import type { CostedResult } from "../domain/CostedResult";
 
 export const claimedPurchaseFields = {
 	product_name: {
@@ -50,8 +52,8 @@ export class ExtractionModelClaimedPurchaseExtractor extends ClaimedPurchaseExtr
 		message: string,
 		invoicePhoto: InvoicePhoto,
 		receivedOn: string,
-	): Promise<ClaimedPurchase> {
-		const { answers } = await extract({
+	): Promise<CostedResult<ClaimedPurchase>> {
+		const { answers, providerMetadata } = await extract({
 			model: this.model,
 			state: [
 				{
@@ -69,13 +71,16 @@ export class ExtractionModelClaimedPurchaseExtractor extends ClaimedPurchaseExtr
 			maxRetries: 0,
 		});
 
-		return new ClaimedPurchase(
-			answers.product_name.value,
-			answers.amount.value,
-			answers.currency.value,
-			answers.purchase_date.value,
-			answers.invoice_number.value,
-			answers.customer_language.value,
-		);
+		return {
+			result: new ClaimedPurchase(
+				answers.product_name.value,
+				answers.amount.value,
+				answers.currency.value,
+				answers.purchase_date.value,
+				answers.invoice_number.value,
+				answers.customer_language.value,
+			),
+			costUsd: modelCostUsd(providerMetadata),
+		};
 	}
 }

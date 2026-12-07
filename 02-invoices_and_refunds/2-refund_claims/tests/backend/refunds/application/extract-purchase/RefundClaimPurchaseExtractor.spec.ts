@@ -32,7 +32,10 @@ describe("RefundClaimPurchaseExtractor should", () => {
 	});
 
 	it("extract the purchase from the claim and its invoice and publish it", async () => {
-		extractor.extractShouldReturn(RefundClaimMother.brokenCablesPurchase());
+		extractor.extractShouldReturn({
+			result: RefundClaimMother.brokenCablesPurchase(),
+			costUsd: 0.004,
+		});
 
 		await purchaseExtractor.extract(RefundClaimMother.id);
 

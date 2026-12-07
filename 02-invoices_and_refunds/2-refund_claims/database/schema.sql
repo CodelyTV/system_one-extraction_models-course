@@ -58,6 +58,9 @@ create table refund_claims (
 	extraction_ms integer,
 	decision_ms integer,
 	reply_ms integer,
+	extraction_cost_usd numeric,
+	decision_cost_usd numeric,
+	reply_cost_usd numeric,
 	failed_step text check (failed_step in ('extract', 'decide', 'write')),
 	failure_message text,
 	resolved_at timestamptz

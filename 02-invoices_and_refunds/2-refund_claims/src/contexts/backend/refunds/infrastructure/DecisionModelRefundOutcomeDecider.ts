@@ -3,7 +3,10 @@ import {
 	type Experimental_DecisionModel as DecisionModel,
 } from "ai";
 
+import { modelCostUsd } from "@/contexts/backend/shared/infrastructure/modelCostUsd";
+
 import type { ClaimedPurchase } from "../domain/ClaimedPurchase";
+import type { CostedResult } from "../domain/CostedResult";
 import { RefundDecision } from "../domain/RefundDecision";
 import { RefundOutcomeDecider } from "../domain/RefundOutcomeDecider";
 import { RefundPolicy } from "../domain/RefundPolicy";
@@ -51,8 +54,8 @@ export class DecisionModelRefundOutcomeDecider extends RefundOutcomeDecider {
 		message: string,
 		purchase: ClaimedPurchase,
 		policyCheck: RefundPolicyCheck,
-	): Promise<RefundDecision> {
-		const { answers } = await decide({
+	): Promise<CostedResult<RefundDecision>> {
+		const { answers, providerMetadata } = await decide({
 			model: this.model,
 			state: `Refund policy:
 ${RefundPolicy.rules.map((rule) => `- ${rule}`).join("\n")}
@@ -70,11 +73,14 @@ ${message}`,
 			maxRetries: 0,
 		});
 
-		return new RefundDecision(
-			answers.outcome.choice,
-			answers.reason.choice,
-			"decision_model",
-			answers.outcome.probabilities?.[answers.outcome.choice] ?? null,
-		);
+		return {
+			result: new RefundDecision(
+				answers.outcome.choice,
+				answers.reason.choice,
+				"decision_model",
+				answers.outcome.probabilities?.[answers.outcome.choice] ?? null,
+			),
+			costUsd: modelCostUsd(providerMetadata),
+		};
 	}
 }

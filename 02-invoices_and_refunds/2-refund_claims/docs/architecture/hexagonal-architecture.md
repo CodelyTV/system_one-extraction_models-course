@@ -24,6 +24,8 @@ A claim is resolved by small use cases chained through domain events, each with 
 4. `DecideRefundClaimOutcomeOnRefundClaimEligibilityChecked` → `RefundClaimOutcomeDecider` → `RefundOutcomeDecider` → `DecisionModelRefundOutcomeDecider` (Jev through Vercel AI Gateway, `experimental_decide`): applies `RefundPolicy.rules` to the calculated facts with two choice questions, outcome and reason. When facts are missing it escalates in code without calling Jev. Publishes `RefundClaimDecidedDomainEvent`.
 5. `WriteRefundClaimReplyOnRefundClaimDecided` → `RefundClaimReplier` → `RefundReplyWriter` → `LlmRefundReplyWriter` (GPT-6 Luna, `generateText`): writes the email from the decision and the facts. Its port does not receive the customer's message, so the LLM can neither be steered by it nor change the decision. Publishes `RefundClaimResolvedDomainEvent`.
 
+Each model port returns a `CostedResult` with the domain object and the USD cost of the call, which the claim keeps in `RefundClaimCosts` next to its timings. The cost comes from `providerMetadata` (`modelCostUsd`): the Vercel AI Gateway reports `gateway.gatewayCost`, and `CloudflareClairicExtractionModel` calculates `cloudflare.costUsd` from the input tokens at USD 0.24 per million.
+
 Each step loads the claim, does its one thing, saves it and publishes the next event. Subscribers start their use case without awaiting it (`void useCase.run(id)`), so the in-memory bus never chains the whole cascade inside the request. A model failure is caught in its step and saved on the claim as `failed` with the step and the message; no further event is published.
 
 The decision and language models come from one `createGateway()` in `BillingContainer`.

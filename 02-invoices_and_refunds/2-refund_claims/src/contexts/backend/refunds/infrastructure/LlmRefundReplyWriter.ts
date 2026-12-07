@@ -1,6 +1,9 @@
 import { generateText, type LanguageModel } from "ai";
 
+import { modelCostUsd } from "@/contexts/backend/shared/infrastructure/modelCostUsd";
+
 import type { ClaimedPurchase } from "../domain/ClaimedPurchase";
+import type { CostedResult } from "../domain/CostedResult";
 import type { RefundDecision } from "../domain/RefundDecision";
 import { RefundPolicy } from "../domain/RefundPolicy";
 import type { RefundPolicyCheck } from "../domain/RefundPolicyCheck";
@@ -24,8 +27,8 @@ export class LlmRefundReplyWriter extends RefundReplyWriter {
 		purchase: ClaimedPurchase,
 		policyCheck: RefundPolicyCheck,
 		decision: RefundDecision,
-	): Promise<string> {
-		const { text } = await generateText({
+	): Promise<CostedResult<string>> {
+		const { text, providerMetadata } = await generateText({
 			model: this.model,
 			instructions: `You write the email that answers a customer's refund claim on behalf of the Codely billing team.
 Use only the decision and the facts you are given: you never see the customer's message, so do not quote it, add promises or change the decision.
@@ -47,6 +50,9 @@ Write in the language with ISO code "${purchase.customerLanguage ?? "en"}", in a
 			maxRetries: 0,
 		});
 
-		return text.trim();
+		return {
+			result: text.trim(),
+			costUsd: modelCostUsd(providerMetadata),
+		};
 	}
 }

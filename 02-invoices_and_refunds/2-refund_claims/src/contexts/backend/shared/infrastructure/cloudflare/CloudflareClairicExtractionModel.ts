@@ -38,6 +38,8 @@ type ClairicResponse = {
 	};
 };
 
+const usdPerMillionInputTokens = 0.24;
+
 export class CloudflareClairicExtractionModel implements ExtractionModelV4 {
 	readonly specificationVersion = "v4";
 	readonly provider = "cloudflare.workers-ai";
@@ -126,7 +128,12 @@ export class CloudflareClairicExtractionModel implements ExtractionModelV4 {
 					]
 				: [],
 			providerMetadata: {
-				cloudflare: { passes: result.usage.passes ?? null },
+				cloudflare: {
+					passes: result.usage.passes ?? null,
+					costUsd:
+						(result.usage.input_tokens * usdPerMillionInputTokens) /
+						1_000_000,
+				},
 			},
 			response: { modelId: result.model, body: result },
 		};

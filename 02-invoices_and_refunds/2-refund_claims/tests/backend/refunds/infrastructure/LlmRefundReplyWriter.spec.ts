@@ -22,6 +22,7 @@ function modelWriting(text: string): MockLanguageModelV4 {
 				outputTokens: { total: 80, text: 80, reasoning: undefined },
 			},
 			warnings: [],
+			providerMetadata: { gateway: { gatewayCost: "0.0001038" } },
 		},
 	});
 }
@@ -41,6 +42,9 @@ describe("LlmRefundReplyWriter should", () => {
 		expect(prompt).toContain('\\"decision\\":\\"approve\\"');
 		expect(prompt).toContain('\\"product\\":\\"USB-C cable\\"');
 		expect(prompt).toContain('ISO code \\"en\\"');
-		expect(reply).toBe("Hi Marta, your refund is approved.");
+		expect(reply).toEqual({
+			result: "Hi Marta, your refund is approved.",
+			costUsd: 0.0001038,
+		});
 	});
 });

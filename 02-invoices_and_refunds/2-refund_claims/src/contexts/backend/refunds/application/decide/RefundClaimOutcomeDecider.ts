@@ -1,6 +1,7 @@
 import type { Clock } from "@/contexts/shared/domain/Clock";
 import type { EventBus } from "@/contexts/shared/domain/event/EventBus";
 
+import type { CostedResult } from "../../domain/CostedResult";
 import { RefundClaimNotFoundError } from "../../domain/errors/RefundClaimNotFoundError";
 import type { RefundClaim } from "../../domain/RefundClaim";
 import { RefundClaimFailure } from "../../domain/RefundClaimFailure";
@@ -28,11 +29,12 @@ export class RefundClaimOutcomeDecider {
 		const startedAt = this.clock.now();
 
 		try {
-			const decision = await this.decisionFor(claim);
+			const { result: decision, costUsd } = await this.decisionFor(claim);
 
 			claim.recordDecision(
 				decision,
 				RefundClaimTimings.elapsedMs(startedAt, this.clock.now()),
+				costUsd,
 			);
 		} catch (error) {
 			claim.fail(RefundClaimFailure.of("decide", error));
@@ -42,11 +44,16 @@ export class RefundClaimOutcomeDecider {
 		await this.eventBus.publish(claim.pullDomainEvents());
 	}
 
-	private async decisionFor(claim: RefundClaim): Promise<RefundDecision> {
+	private async decisionFor(
+		claim: RefundClaim,
+	): Promise<CostedResult<RefundDecision>> {
 		const policyCheck = claim.checkedPolicy();
 
 		if (policyCheck.hasMissingFacts()) {
-			return RefundDecision.escalateForMissingFacts();
+			return {
+				result: RefundDecision.escalateForMissingFacts(),
+				costUsd: 0,
+			};
 		}
 
 		return this.decider.decide(

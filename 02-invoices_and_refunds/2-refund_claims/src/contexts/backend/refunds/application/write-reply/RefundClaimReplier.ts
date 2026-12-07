@@ -26,7 +26,7 @@ export class RefundClaimReplier {
 		const startedAt = this.clock.now();
 
 		try {
-			const reply = await this.writer.write(
+			const { result: reply, costUsd } = await this.writer.write(
 				claim.customerName,
 				claim.extractedPurchase(),
 				claim.checkedPolicy(),
@@ -37,6 +37,7 @@ export class RefundClaimReplier {
 			claim.resolve(
 				reply,
 				RefundClaimTimings.elapsedMs(startedAt, resolvedAt),
+				costUsd,
 				resolvedAt,
 			);
 		} catch (error) {

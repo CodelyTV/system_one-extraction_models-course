@@ -26,7 +26,10 @@ describe("RefundClaimReplier should", () => {
 	});
 
 	it("write the reply from the decision and the facts only and resolve the claim", async () => {
-		writer.writeShouldReturn("Hi Marta, your refund is approved.");
+		writer.writeShouldReturn({
+			result: "Hi Marta, your refund is approved.",
+			costUsd: 0.0002,
+		});
 
 		await replier.reply(RefundClaimMother.id);
 

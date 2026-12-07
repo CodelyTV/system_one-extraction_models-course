@@ -56,22 +56,6 @@
 	}
 }
 
-.account {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 32px;
-	height: 32px;
-	border-radius: 50%;
-	background: var(--codely-green);
-	color: var(--codely-blue);
-
-	svg {
-		width: 20px;
-		height: 20px;
-	}
-}
-
 @media (max-width: 720px) {
 	.topBar {
 		gap: 16px;

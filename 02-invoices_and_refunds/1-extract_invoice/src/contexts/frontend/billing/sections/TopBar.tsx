@@ -1,7 +1,6 @@
 import Link from "next/link";
 
 import Brand from "@/contexts/frontend/design-system/icons/brand.svg";
-import Codely from "@/contexts/frontend/design-system/icons/codely.svg";
 import FileInvoice from "@/contexts/frontend/design-system/icons/file-invoice.svg";
 
 import styles from "./TopBar.module.scss";
@@ -28,10 +27,6 @@ export function TopBar() {
 					Purchase invoices
 				</Link>
 			</nav>
-
-			<span className={styles.account} aria-label="Codely account">
-				<Codely aria-hidden="true" />
-			</span>
 		</header>
 	);
 }

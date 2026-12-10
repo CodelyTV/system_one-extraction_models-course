@@ -9,7 +9,7 @@
 </p>
 
 <h1 align="center">
-    {COURSE_EMOJI} {COURSE_NAME_IN_ENGLISH}
+    📷 Extraction models: From text and images to typed data
 </h1>
 
 <p align="center">
@@ -18,10 +18,10 @@
 </p>
 
 <p align="center">
-    {COURSE_SUMMARY_IN_ENGLISH}
+    Turn text and images into typed data with extraction models.
 </p>
 
 <p align="center">
-  <a href="https://github.com/CodelyTV/{REPOSITORY_NAME}/stargazers">Stars are welcome 😊</a><br><br>
-  Course (Spanish): <a href="{COURSE_URL}">{COURSE_NAME_IN_SPANISH}</a>
+  <a href="https://github.com/CodelyTV/system_one-extraction_models-course/stargazers">Stars are welcome 😊</a><br><br>
+  Course (Spanish): <a href="https://codely.com/cursos/modelos-de-extraccion-de-texto-e-imagenes-a-datos-tipados-3xtr">Modelos de extracción: De texto e imágenes a datos tipados</a>
 </p>
